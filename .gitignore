@@ -1,0 +1,27 @@
+# Environment variables / Credentials
+.env
+_env
+
+# Virtual Environments
+venv/
+.venv/
+env/
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE / OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scratch and log files
+scratch/
+*.log
+walkthrough.md
+task.md
+implementation_plan.md

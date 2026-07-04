@@ -1,0 +1,44 @@
+name: "Dependency Detective"
+description: "Automatically analyzes newly added dependencies in Pull Requests and posts synthesized senior engineer verdicts."
+author: "Google DeepMind Advanced Agentic Coding Team"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "The GITHUB_TOKEN for reading PR files and posting comments."
+    required: true
+    default: "${{ github.token }}"
+  llm-provider:
+    description: "The LLM provider to run the agent ('gemini', 'openai', or 'anthropic')."
+    required: false
+    default: "gemini"
+  gemini-api-key:
+    description: "Google Gemini API Key."
+    required: false
+  openai-api-key:
+    description: "OpenAI API Key."
+    required: false
+  anthropic-api-key:
+    description: "Anthropic Claude API Key."
+    required: false
+  fail-on-risk:
+    description: "Fail the Action run (exit code 1) if any package is found to have a verdict of 'Risky' or 'Avoid'."
+    required: false
+    default: "false"
+  tavily-api-key:
+    description: "Tavily API Key for discussion searches."
+    required: false
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  env:
+    GITHUB_TOKEN: "${{ inputs.github-token }}"
+    INPUT_LLM-PROVIDER: "${{ inputs.llm-provider }}"
+    INPUT_GEMINI-API-KEY: "${{ inputs.gemini-api-key }}"
+    INPUT_OPENAI-API-KEY: "${{ inputs.openai-api-key }}"
+    INPUT_ANTHROPIC-API-KEY: "${{ inputs.anthropic-api-key }}"
+    INPUT_FAIL-ON-RISK: "${{ inputs.fail-on-risk }}"
+    INPUT_TAVILY-API-KEY: "${{ inputs.tavily-api-key }}"
